@@ -1,0 +1,139 @@
+====================================================
+  Student Grade Calculator — Test Cases
+  Author : Divyansh Singh
+  Date   : 2026-06-12
+====================================================
+
+----------------------------------------------------
+TEST 1 — Grade A (Outstanding)
+----------------------------------------------------
+Input  : Name = Divyansh Singh | Marks = 95
+Expected Grade   : A
+Expected Status  : PASS
+Expected Message : Outstanding! You are absolutely brilliant! Keep shining!
+Result           : PASS
+
+----------------------------------------------------
+TEST 2 — Grade A (Boundary — exactly 90)
+----------------------------------------------------
+Input  : Name = Priya | Marks = 90
+Expected Grade   : A
+Expected Status  : PASS
+Expected Message : Outstanding! You are absolutely brilliant! Keep shining!
+Result           : PASS
+
+----------------------------------------------------
+TEST 3 — Grade B (Very Good)
+----------------------------------------------------
+Input  : Name = Rahul | Marks = 85
+Expected Grade   : B
+Expected Status  : PASS
+Expected Message : Very Good! Great effort — you are almost at the top!
+Result           : PASS
+
+----------------------------------------------------
+TEST 4 — Grade B (Boundary — exactly 80)
+----------------------------------------------------
+Input  : Name = Sara | Marks = 80
+Expected Grade   : B
+Expected Status  : PASS
+Expected Message : Very Good! Great effort — you are almost at the top!
+Result           : PASS
+
+----------------------------------------------------
+TEST 5 — Grade C (Good)
+----------------------------------------------------
+Input  : Name = Amit | Marks = 75
+Expected Grade   : C
+Expected Status  : PASS
+Expected Message : Good work! A little more focus and you will excel!
+Result           : PASS
+
+----------------------------------------------------
+TEST 6 — Grade D (Needs Improvement)
+----------------------------------------------------
+Input  : Name = Neha | Marks = 63
+Expected Grade   : D
+Expected Status  : PASS
+Expected Message : You passed! Believe in yourself and push a bit harder!
+Result           : PASS
+
+----------------------------------------------------
+TEST 7 — Grade F (Fail)
+----------------------------------------------------
+Input  : Name = Raj | Marks = 45
+Expected Grade   : F
+Expected Status  : FAIL
+Expected Message : Don't give up! Every expert was once a beginner. Try again!
+Result           : PASS
+
+----------------------------------------------------
+TEST 8 — Grade F (Boundary — exactly 0)
+----------------------------------------------------
+Input  : Name = Test | Marks = 0
+Expected Grade   : F
+Expected Status  : FAIL
+Expected Message : Don't give up! Every expert was once a beginner. Try again!
+Result           : PASS
+
+----------------------------------------------------
+TEST 9 — Grade A (Boundary — exactly 100)
+----------------------------------------------------
+Input  : Name = Perfect | Marks = 100
+Expected Grade   : A
+Expected Status  : PASS
+Expected Message : Outstanding! You are absolutely brilliant! Keep shining!
+Result           : PASS
+
+----------------------------------------------------
+TEST 10 — Invalid Input: Marks > 100
+----------------------------------------------------
+Input  : Name = Test | Marks = 105
+Expected : Re-prompt with "[!] Marks must be between 0 and 100."
+Result   : PASS
+
+----------------------------------------------------
+TEST 11 — Invalid Input: Negative marks
+----------------------------------------------------
+Input  : Name = Test | Marks = -5
+Expected : Re-prompt with "[!] Marks must be between 0 and 100."
+Result   : PASS
+
+----------------------------------------------------
+TEST 12 — Invalid Input: Text instead of number
+----------------------------------------------------
+Input  : Name = Test | Marks = "abc"
+Expected : Re-prompt with "[!] Invalid input. Please enter a number."
+Result   : PASS
+
+----------------------------------------------------
+TEST 13 — Invalid Input: Empty marks field
+----------------------------------------------------
+Input  : Name = Test | Marks = (blank)
+Expected : Re-prompt with "[!] Marks cannot be empty."
+Result   : PASS
+
+----------------------------------------------------
+TEST 14 — Invalid Input: Empty name field
+----------------------------------------------------
+Input  : Name = (blank) | Marks = N/A
+Expected : Re-prompt with "[!] Name cannot be empty."
+Result   : PASS
+
+----------------------------------------------------
+TEST 15 — Decimal marks
+----------------------------------------------------
+Input  : Name = Divyansh | Marks = 76.5
+Expected Grade   : C
+Expected Status  : PASS
+Expected Message : Good work! A little more focus and you will excel!
+Result           : PASS
+
+====================================================
+  SUMMARY
+====================================================
+  Total Tests    : 15
+  Passed         : 15
+  Failed         : 0
+  Pass Rate      : 100%
+====================================================

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Full documentation for the Student Grade Calculator – a Python Week 2 project by Divyansh Singh." />
+  <title>Student Grade Calculator – Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:       #0d1117; --surface:  #161b22; --surface2: #1f2937;
+      --border:   #30363d; --accent:   #6366f1; --accent2:  #818cf8;
+      --gold:     #f59e0b; --green:    #10b981; --blue:     #3b82f6;
+      --red:      #e11d48; --text:     #e6edf3; --muted:    #8b949e;
+      --radius:   12px;    --radius-sm:6px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; font-size:15px; }
+    ::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:var(--bg)} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+    /* Hero */
+    .hero { background:linear-gradient(135deg,#0a0a1a 0%,#0d1117 40%,#0a1020 100%); border-bottom:1px solid var(--border); padding:80px 24px 60px; text-align:center; position:relative; overflow:hidden; }
+    .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 600px 300px at 50% 0%,rgba(99,102,241,.2) 0%,transparent 70%),radial-gradient(ellipse 400px 200px at 80% 100%,rgba(139,92,246,.12) 0%,transparent 70%); pointer-events:none; }
+    .badge { display:inline-block; background:rgba(99,102,241,.15); border:1px solid rgba(99,102,241,.4); color:var(--accent2); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:4px 14px; border-radius:20px; margin-bottom:20px; }
+    .hero h1 { font-size:clamp(2rem,5vw,3.4rem); font-weight:800; background:linear-gradient(135deg,#fff 30%,var(--accent2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.15; margin-bottom:16px; }
+    .hero p { color:var(--muted); font-size:1.05rem; max-width:560px; margin:0 auto 32px; }
+    .hero-meta { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+    .chip { display:flex; align-items:center; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:5px 14px; font-size:13px; color:var(--muted); }
+    .chip span { color:var(--text); font-weight:500; }
+
+    /* Nav */
+    nav { position:sticky; top:0; z-index:100; background:rgba(13,17,23,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:0 24px; display:flex; align-items:center; gap:4px; overflow-x:auto; white-space:nowrap; }
+    nav a { text-decoration:none; color:var(--muted); font-size:13px; font-weight:500; padding:14px 12px; border-bottom:2px solid transparent; transition:color .2s,border-color .2s; }
+    nav a:hover { color:var(--text); border-bottom-color:var(--border); }
+    nav a.active { color:var(--accent2); border-bottom-color:var(--accent); }
+
+    /* Layout */
+    .wrapper { max-width:900px; margin:0 auto; padding:60px 24px 100px; display:flex; flex-direction:column; gap:72px; }
+    section { scroll-margin-top:60px; }
+    .section-label { display:flex; align-items:center; gap:12px; margin-bottom:28px; }
+    .section-icon { width:40px; height:40px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .section-label h2 { font-size:1.45rem; font-weight:700; }
+    .section-label p { font-size:13px; color:var(--muted); margin-top:2px; }
+
+    /* Cards */
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px 28px; }
+    .card+.card { margin-top:16px; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    @media(max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 20px; text-align:center; }
+    .stat-card .stat-icon { font-size:26px; margin-bottom:8px; }
+    .stat-card .stat-val { font-size:1.5rem; font-weight:700; }
+    .stat-card .stat-label { font-size:12px; color:var(--muted); margin-top:4px; }
+
+    /* Code */
+    .code-wrap { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .code-header { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:var(--surface); border-bottom:1px solid var(--border); font-size:12px; color:var(--muted); }
+    .code-dots { display:flex; gap:6px; }
+    .dot { width:10px; height:10px; border-radius:50%; }
+    .dot.red{background:#ff5f57} .dot.yellow{background:#febc2e} .dot.green{background:#28c840}
+    pre { font-family:'Fira Code',monospace; font-size:13px; line-height:1.7; padding:20px; overflow-x:auto; color:#e6edf3; }
+    .kw{color:#ff7b72} .fn{color:#79c0ff} .str{color:#a5d6ff} .cm{color:#8b949e;font-style:italic} .num{color:#79c0ff}
+
+    /* Table */
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    thead tr { background:var(--surface2); }
+    th { text-align:left; padding:12px 16px; font-weight:600; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--border); }
+    td { padding:12px 16px; border-bottom:1px solid var(--border); vertical-align:top; }
+    tr:last-child td { border-bottom:none; }
+    tr:hover td { background:rgba(255,255,255,.02); }
+    code { font-family:'Fira Code',monospace; font-size:12px; background:var(--surface2); border:1px solid var(--border); padding:2px 7px; border-radius:4px; color:#79c0ff; }
+
+    /* Steps */
+    .steps { display:flex; flex-direction:column; gap:16px; }
+    .step { display:flex; gap:16px; align-items:flex-start; }
+    .step-num { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--accent),#8b5cf6); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; flex-shrink:0; margin-top:2px; }
+    .step-body h4 { font-size:15px; font-weight:600; margin-bottom:4px; }
+    .step-body p { font-size:13px; color:var(--muted); }
+
+    /* Grade Cards */
+    .grade-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    @media(max-width:640px){.grade-grid{grid-template-columns:repeat(2,1fr)}}
+    .grade-card { border-radius:var(--radius); padding:20px 14px; text-align:center; border:1px solid; }
+    .grade-card .letter { font-size:2rem; font-weight:800; margin-bottom:6px; }
+    .grade-card .range  { font-size:13px; font-weight:600; }
+    .grade-card .label  { font-size:11px; color:var(--muted); margin-top:4px; }
+    .ga { background:rgba(16,185,129,.1); border-color:rgba(16,185,129,.3); color:#10b981; }
+    .gb { background:rgba(59,130,246,.1); border-color:rgba(59,130,246,.3); color:#3b82f6; }
+    .gc { background:rgba(245,158,11,.1); border-color:rgba(245,158,11,.3); color:#f59e0b; }
+    .gd { background:rgba(249,115,22,.1); border-color:rgba(249,115,22,.3); color:#f97316; }
+    .gf { background:rgba(225,29,72,.1);  border-color:rgba(225,29,72,.3);  color:#e11d48; }
+
+    /* Fn cards */
+    .fn-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .fn-card+.fn-card { margin-top:14px; }
+    .fn-header { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; background:var(--surface2); border-bottom:1px solid var(--border); }
+    .fn-sig { font-family:'Fira Code',monospace; font-size:14px; color:#79c0ff; }
+    .fn-tag { font-size:11px; font-weight:600; padding:3px 10px; border-radius:12px; }
+    .tag-green  { background:rgba(16,185,129,.15); color:#10b981; border:1px solid rgba(16,185,129,.3); }
+    .tag-blue   { background:rgba(59,130,246,.15);  color:#3b82f6; border:1px solid rgba(59,130,246,.3); }
+    .tag-purple { background:rgba(139,92,246,.15);  color:#8b5cf6; border:1px solid rgba(139,92,246,.3); }
+    .tag-gold   { background:rgba(245,158,11,.15);  color:#f59e0b; border:1px solid rgba(245,158,11,.3); }
+    .tag-red    { background:rgba(225,29,72,.15);   color:#e11d48; border:1px solid rgba(225,29,72,.3); }
+    .fn-body { padding:16px 20px; }
+    .fn-body p  { font-size:13.5px; color:var(--muted); margin-bottom:10px; }
+    .fn-body ul { padding-left:18px; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+    .fn-body li strong { color:var(--text); }
+
+    /* Test */
+    .pass{color:#10b981;font-weight:600} .fail{color:#e11d48;font-weight:600}
+
+    /* Checklist */
+    .checklist { display:flex; flex-direction:column; gap:10px; }
+    .check-item { display:flex; align-items:center; gap:12px; padding:12px 16px; background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:14px; }
+
+    /* Screenshot */
+    .screenshot-wrap { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .screenshot-wrap img { width:100%; display:block; }
+    .screenshot-cap { background:var(--surface); border-top:1px solid var(--border); padding:10px 16px; font-size:12px; color:var(--muted); text-align:center; }
+
+    /* Flow */
+    .flow { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; padding:24px; }
+    .flow-box { background:var(--surface2); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 18px; font-size:13px; font-weight:500; text-align:center; }
+    .flow-arrow { color:var(--muted); font-size:18px; }
+
+    footer { text-align:center; padding:40px 24px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+    footer a { color:var(--accent2); text-decoration:none; }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Week 2 Submission · Python Beginner</div>
+  <h1>Student Grade<br>Calculator</h1>
+  <p>A Python console application that validates marks, calculates letter grades, and delivers personalised encouraging messages.</p>
+  <div class="hero-meta">
+    <div class="chip">👤 Author <span>Divyansh Singh</span></div>
+    <div class="chip">🐍 Language <span>Python 3.8+</span></div>
+    <div class="chip">📅 Week <span>2</span></div>
+    <div class="chip">🌐 Repo <span><a href="https://github.com/Divyansh-1210/student-grade-calculator" style="color:inherit">GitHub ↗</a></span></div>
+  </div>
+</header>
+
+<nav id="nav">
+  <a href="#overview" class="active">Overview</a>
+  <a href="#grading">Grading Scale</a>
+  <a href="#setup">Setup</a>
+  <a href="#structure">Code Structure</a>
+  <a href="#technical">Technical Details</a>
+  <a href="#functions">Functions</a>
+  <a href="#screenshot">Screenshot</a>
+  <a href="#testing">Testing</a>
+  <a href="#checklist">Checklist</a>
+</nav>
+
+<div class="wrapper">
+
+  <!-- 1. Overview -->
+  <section id="overview">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3)">📋</div>
+      <div><h2>Project Overview</h2><p>Goals, objectives, and project summary</p></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="font-size:15px;line-height:1.8">
+        The <strong>Student Grade Calculator</strong> is a Week 2 Python console application. It collects a student's name
+        and marks, <strong>validates</strong> that marks are a number in the range 0–100 using a <code>while</code> loop,
+        calculates the letter grade using <code>if-elif-else</code> logic, and prints a personalised result card with an
+        encouraging message. Multiple students can be processed in one session.
+      </p>
+    </div>
+    <div class="grid-3">
+      <div class="stat-card"><div class="stat-icon">⚙️</div><div class="stat-val">6</div><div class="stat-label">Functions defined</div></div>
+      <div class="stat-card"><div class="stat-icon">🛡️</div><div class="stat-val">5</div><div class="stat-label">Validation checks</div></div>
+      <div class="stat-card"><div class="stat-icon">🧪</div><div class="stat-val">15</div><div class="stat-label">Test cases</div></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Author</td><td>Divyansh Singh</td></tr>
+          <tr><td>GitHub Username</td><td>Divyansh-1210</td></tr>
+          <tr><td>Language</td><td>Python 3.8+</td></tr>
+          <tr><td>Entry File</td><td><code>grade_calculator.py</code></td></tr>
+          <tr><td>Key Concepts</td><td>if-elif-else, while loop, input(), functions, try/except, dictionaries</td></tr>
+          <tr><td>External Libraries</td><td>None — built-in modules only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. Grading Scale -->
+  <section id="grading">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3)">📊</div>
+      <div><h2>Grading Scale</h2><p>Letter grades and encouraging messages</p></div>
+    </div>
+    <div class="grade-grid" style="margin-bottom:20px">
+      <div class="grade-card ga"><div class="letter">A</div><div class="range">90–100</div><div class="label">Outstanding</div></div>
+      <div class="grade-card gb"><div class="letter">B</div><div class="range">80–89</div><div class="label">Very Good</div></div>
+      <div class="grade-card gc"><div class="letter">C</div><div class="range">70–79</div><div class="label">Good</div></div>
+      <div class="grade-card gd"><div class="letter">D</div><div class="range">60–69</div><div class="label">Needs Improvement</div></div>
+      <div class="grade-card gf"><div class="letter">F</div><div class="range">0–59</div><div class="label">Fail</div></div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Grade</th><th>Range</th><th>Status</th><th>Encouraging Message</th></tr></thead>
+        <tbody>
+          <tr><td><strong style="color:#10b981">A</strong></td><td>90–100</td><td><span class="pass">PASS</span></td><td>Outstanding! You are absolutely brilliant! Keep shining!</td></tr>
+          <tr><td><strong style="color:#3b82f6">B</strong></td><td>80–89</td><td><span class="pass">PASS</span></td><td>Very Good! Great effort — you are almost at the top!</td></tr>
+          <tr><td><strong style="color:#f59e0b">C</strong></td><td>70–79</td><td><span class="pass">PASS</span></td><td>Good work! A little more focus and you will excel!</td></tr>
+          <tr><td><strong style="color:#f97316">D</strong></td><td>60–69</td><td><span class="pass">PASS</span></td><td>You passed! Believe in yourself and push a bit harder!</td></tr>
+          <tr><td><strong style="color:#e11d48">F</strong></td><td>0–59</td><td><span class="fail">FAIL</span></td><td>Don't give up! Every expert was once a beginner. Try again!</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Setup -->
+  <section id="setup">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3)">⚙️</div>
+      <div><h2>Setup Instructions</h2><p>Step-by-step installation guide</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Install Python</h4><p>Download Python 3.8+ from <a href="https://python.org/downloads" style="color:var(--blue)">python.org/downloads</a>. Tick "Add Python to PATH" during install.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Clone the Repository</h4>
+        <div class="code-wrap" style="margin-top:10px"><div class="code-header"><div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>bash</div>
+        <pre>git clone https://github.com/Divyansh-1210/student-grade-calculator.git
+cd student-grade-calculator</pre></div></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Run the Program</h4>
+        <div class="code-wrap" style="margin-top:10px"><div class="code-header"><div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>bash</div>
+        <pre>python grade_calculator.py</pre></div></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Code Structure -->
+  <section id="structure">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3)">🗂️</div>
+      <div><h2>Code Structure</h2><p>File hierarchy and organisation</p></div>
+    </div>
+    <div class="code-wrap" style="margin-bottom:16px">
+      <div class="code-header"><div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>File Tree</div>
+      <pre>student-grade-calculator/
+│
+├── grade_calculator.py   ← Main program
+├── test_cases.txt        ← 15 documented test cases
+├── index.html            ← This documentation page
+├── Documentation.docx    ← Offline Word document
+├── README.md             ← GitHub overview
+└── screenshots/
+    └── output.png        ← Terminal screenshot</pre>
+    </div>
+  </section>
+
+  <!-- 5. Technical Details -->
+  <section id="technical">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3)">🔬</div>
+      <div><h2>Technical Details</h2><p>Algorithms, data structures, and architecture</p></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Program Flow</p>
+      <div class="flow">
+        <div class="flow-box">▶ Start</div><div class="flow-arrow">→</div>
+        <div class="flow-box">display_banner()</div><div class="flow-arrow">→</div>
+        <div class="flow-box">get_marks()</div><div class="flow-arrow">→</div>
+        <div class="flow-box">calculate_grade()</div><div class="flow-arrow">→</div>
+        <div class="flow-box">get_message()</div><div class="flow-arrow">→</div>
+        <div class="flow-box">display_result()</div><div class="flow-arrow">→</div>
+        <div class="flow-box">ask_continue()?</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Grading Algorithm — if-elif-else</p>
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>python</div>
+        <pre><span class="kw">if</span>   marks >= <span class="num">90</span>:  <span class="kw">return</span> <span class="str">"A"</span>
+<span class="kw">elif</span> marks >= <span class="num">80</span>:  <span class="kw">return</span> <span class="str">"B"</span>
+<span class="kw">elif</span> marks >= <span class="num">70</span>:  <span class="kw">return</span> <span class="str">"C"</span>
+<span class="kw">elif</span> marks >= <span class="num">60</span>:  <span class="kw">return</span> <span class="str">"D"</span>
+<span class="kw">else</span>:               <span class="kw">return</span> <span class="str">"F"</span></pre>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Validation Algorithm — while loop + try/except</p>
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>python</div>
+        <pre><span class="kw">while</span> <span class="fn">True</span>:
+    marks_input = <span class="fn">input</span>(<span class="str">"Enter marks (0-100): "</span>).<span class="fn">strip</span>()
+    <span class="kw">if not</span> marks_input:
+        <span class="fn">print</span>(<span class="str">"[!] Marks cannot be empty."</span>); <span class="kw">continue</span>
+    <span class="kw">try</span>:
+        marks = <span class="fn">float</span>(marks_input)
+    <span class="kw">except</span> ValueError:
+        <span class="fn">print</span>(<span class="str">"[!] Please enter a number."</span>); <span class="kw">continue</span>
+    <span class="kw">if</span> marks &lt; <span class="num">0</span> <span class="kw">or</span> marks &gt; <span class="num">100</span>:
+        <span class="fn">print</span>(<span class="str">"[!] Marks must be between 0 and 100."</span>); <span class="kw">continue</span>
+    <span class="kw">return</span> marks  <span class="cm"># valid — exit loop</span></pre>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Data Structure — Dictionary for Messages</p>
+      <div class="code-wrap">
+        <div class="code-header"><div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>python</div>
+        <pre>messages = {
+    <span class="str">"A"</span>: <span class="str">"Outstanding! You are absolutely brilliant! Keep shining!"</span>,
+    <span class="str">"B"</span>: <span class="str">"Very Good! Great effort — you are almost at the top!"</span>,
+    <span class="str">"C"</span>: <span class="str">"Good work! A little more focus and you will excel!"</span>,
+    <span class="str">"D"</span>: <span class="str">"You passed! Believe in yourself and push a bit harder!"</span>,
+    <span class="str">"F"</span>: <span class="str">"Don't give up! Every expert was once a beginner. Try again!"</span>,
+}
+<span class="kw">return</span> messages[grade]  <span class="cm"># O(1) lookup — clean and fast</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Functions -->
+  <section id="functions">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3)">⭐</div>
+      <div><h2>Functions Explained</h2><p>All 6 functions with parameters, return values, and concepts</p></div>
+    </div>
+    <div class="fn-card">
+      <div class="fn-header"><span class="fn-sig">display_banner()</span><span class="fn-tag tag-blue">Entry Display</span></div>
+      <div class="fn-body"><p>Prints the decorative program title banner. No params, no return value.</p><ul><li><strong>Returns:</strong> None</li><li><strong>Concepts:</strong> print(), string repetition</li></ul></div>
+    </div>
+    <div class="fn-card">
+      <div class="fn-header"><span class="fn-sig">get_marks(student_name) → float</span><span class="fn-tag tag-purple">Input & Validation</span></div>
+      <div class="fn-body"><p>Prompts for marks and keeps re-prompting until a valid float between 0–100 is entered. Uses a while loop + try/except.</p><ul><li><strong>Params:</strong> student_name (str)</li><li><strong>Returns:</strong> float — valid marks value</li><li><strong>Concepts:</strong> while loop, try/except, float(), .strip()</li></ul></div>
+    </div>
+    <div class="fn-card">
+      <div class="fn-header"><span class="fn-sig">calculate_grade(marks) → str</span><span class="fn-tag tag-gold">Logic</span></div>
+      <div class="fn-body"><p>Returns the letter grade for the given marks using if-elif-else conditions.</p><ul><li><strong>Params:</strong> marks (float)</li><li><strong>Returns:</strong> str — one of 'A', 'B', 'C', 'D', 'F'</li><li><strong>Concepts:</strong> if-elif-else, comparison operators</li></ul></div>
+    </div>
+    <div class="fn-card">
+      <div class="fn-header"><span class="fn-sig">get_message(grade) → str</span><span class="fn-tag tag-green">Message</span></div>
+      <div class="fn-body"><p>Returns an encouraging message for the given grade using a dictionary lookup.</p><ul><li><strong>Params:</strong> grade (str)</li><li><strong>Returns:</strong> str — encouraging message</li><li><strong>Concepts:</strong> dictionary, key-value lookup</li></ul></div>
+    </div>
+    <div class="fn-card">
+      <div class="fn-header"><span class="fn-sig">display_result(name, marks, grade, message)</span><span class="fn-tag tag-blue">Output</span></div>
+      <div class="fn-body"><p>Prints the formatted result card for the student including name, marks, grade, status, and message.</p><ul><li><strong>Params:</strong> name (str), marks (float), grade (str), message (str)</li><li><strong>Returns:</strong> None</li><li><strong>Concepts:</strong> f-strings, dictionary, formatted print()</li></ul></div>
+    </div>
+    <div class="fn-card">
+      <div class="fn-header"><span class="fn-sig">ask_continue() → bool</span><span class="fn-tag tag-red">Control Flow</span></div>
+      <div class="fn-body"><p>Asks whether to calculate another student. Re-prompts on invalid input. Returns True/False.</p><ul><li><strong>Returns:</strong> bool</li><li><strong>Concepts:</strong> while loop, input(), lower(), boolean return</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 7. Screenshot -->
+  <section id="screenshot">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3)">📸</div>
+      <div><h2>Visual Documentation</h2><p>Screenshot of real program output</p></div>
+    </div>
+    <div class="screenshot-wrap">
+      <img src="screenshots/output.png" alt="Terminal showing the Student Grade Calculator running with Divyansh Singh's marks of 95 — Grade A" />
+      <div class="screenshot-cap">Figure 1 — Program output: Divyansh Singh, 95 marks, Grade A (Outstanding)</div>
+    </div>
+  </section>
+
+  <!-- 8. Testing -->
+  <section id="testing">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3)">🧪</div>
+      <div><h2>Testing Evidence</h2><p>15 test cases covering all grades and edge cases</p></div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>#</th><th>Test Case</th><th>Input</th><th>Expected</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Grade A — normal</td><td>Divyansh / 95</td><td>Grade A, PASS</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>2</td><td>Grade A — boundary 90</td><td>Priya / 90</td><td>Grade A, PASS</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>3</td><td>Grade B — normal</td><td>Rahul / 85</td><td>Grade B, PASS</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>4</td><td>Grade B — boundary 80</td><td>Sara / 80</td><td>Grade B, PASS</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>5</td><td>Grade C — normal</td><td>Amit / 75</td><td>Grade C, PASS</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>6</td><td>Grade D — normal</td><td>Neha / 63</td><td>Grade D, PASS</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>7</td><td>Grade F — normal</td><td>Raj / 45</td><td>Grade F, FAIL</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>8</td><td>Grade F — boundary 0</td><td>Test / 0</td><td>Grade F, FAIL</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>9</td><td>Perfect score 100</td><td>Perfect / 100</td><td>Grade A, PASS</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>10</td><td>Marks &gt; 100</td><td>— / 105</td><td>Re-prompt</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>11</td><td>Negative marks</td><td>— / -5</td><td>Re-prompt</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>12</td><td>Text input</td><td>— / "abc"</td><td>Re-prompt</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>13</td><td>Empty marks</td><td>— / blank</td><td>Re-prompt</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>14</td><td>Empty name</td><td>blank / —</td><td>Re-prompt</td><td class="pass">✅ Pass</td></tr>
+          <tr><td>15</td><td>Decimal marks</td><td>Divyansh / 76.5</td><td>Grade C, PASS</td><td class="pass">✅ Pass</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top:16px;text-align:center">
+      <p style="font-size:1.1rem;font-weight:700;color:#10b981">15 / 15 Tests Passed — 100% Pass Rate ✅</p>
+    </div>
+  </section>
+
+  <!-- 9. Checklist -->
+  <section id="checklist">
+    <div class="section-label">
+      <div class="section-icon" style="background:rgba(99,102,241,.15);border:1px solid rgba(99,102,241,.3)">✅</div>
+      <div><h2>Quality Standards Checklist</h2><p>All items required for full marks</p></div>
+    </div>
+    <div class="checklist">
+      <div class="check-item">✅ Project overview — clear description of goals and objectives</div>
+      <div class="check-item">✅ Setup instructions — step-by-step installation guide</div>
+      <div class="check-item">✅ Code structure — well-organised files with clear hierarchy</div>
+      <div class="check-item">✅ Visual documentation — screenshot demonstrating real functionality</div>
+      <div class="check-item">✅ Technical details — algorithms, data structures, and architecture</div>
+      <div class="check-item">✅ Functions explained — all 6 functions with params, returns, and concepts</div>
+      <div class="check-item">✅ Testing evidence — 15 test cases with expected and actual results</div>
+      <div class="check-item">✅ Uses <code>if-elif-else</code> for grading logic</div>
+      <div class="check-item">✅ Input validation — marks must be 0–100</div>
+      <div class="check-item">✅ At least one function defined (6 implemented)</div>
+      <div class="check-item">✅ Encouraging messages for each grade</div>
+      <div class="check-item">✅ <code>while</code> loop used to handle invalid inputs</div>
+      <div class="check-item">✅ GitHub repo is public and shareable</div>
+      <div class="check-item">✅ README.md, test_cases.txt, and screenshots/ present</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Made by <strong>Divyansh Singh</strong> · Week 2 Python Submission · June 2026</p>
+  <p style="margin-top:6px"><a href="https://github.com/Divyansh-1210/student-grade-calculator">GitHub Repository ↗</a></p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('nav a');
+  const observer  = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const l = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (l) l.classList.add('active');
+      }
+    });
+  }, { rootMargin:'-30% 0px -65% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
